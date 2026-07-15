@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kopi Nostalgia - Toko Online</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f7f5f0;
+        color: #333;
+      }
+
+      /* Navigasi */
+      nav {
+        background-color: #4a2c11;
+        padding: 15px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+
+      .logo {
+        color: #d4a373;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .nav-links button {
+        background: none;
+        border: none;
+        color: #fff;
+        margin-left: 20px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .nav-links button:hover {
+        color: #d4a373;
+      }
+
+      /* Kontainer Utama */
+      .container {
+        max-width: 1200px;
+        margin: 80px auto 40px;
+        padding: 20px;
+      }
+
+      /* Halaman */
+      .page {
+        display: none;
+      }
+
+      .active {
+        display: block;
+      }
+
+      /* Banner Utama (Hero) */
+      .hero {
+        background:
+          linear-gradient(rgba(74, 44, 17, 0.8), rgba(74, 44, 17, 0.85)),
+          url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=1200")
+            no-repeat center center/cover;
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 40px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+        margin-bottom: 15px;
+        color: #d4a373;
+      }
+
+      /* Grid Produk */
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+      }
+
+      .product-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* CSS CSS FOTO PRODUK UDAH RAPI DI SINI */
+      .product-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .product-info {
+        padding: 15px;
+      }
+
+      .product-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        height: 44px;
+        overflow: hidden;
+      }
+
+      .product-price {
+        color: #e63946;
+        font-weight: bold;
+        font-size: 15px;
+        margin-bottom: 12px;
+      }
+
+      /* Tombol */
+      .btn {
+        background-color: #d4a373;
+        color: #4a2c11;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #4a2c11;
+        color: white;
+      }
+
+      /* Keranjang & Checkout */
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigasi -->
+    <nav>
+      <div class="logo" onclick="showPage('home')">☕ Kopi Nostalgia</div>
+      <div class="nav-links">
+        <button onclick="showPage('home')">Beranda</button>
+        <button onclick="showPage('products')">Menu</button>
+        <button onclick="showPage('cart')">
+          Keranjang (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- HALAMAN 1: BERANDA -->
+      <div id="home" class="page active">
+        <div class="hero">
+          <h1>Selamat Datang di Kopi Nostalgia</h1>
+          <p>
+            Menyajikan cita rasa kopi klasik terbaik dengan sentuhan modern
+            modern.
+          </p>
+          <br />
+          <button
+            class="btn"
+            onclick="showPage('products')"
+            style="padding: 12px 25px"
+          >
+            Pesan Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- HALAMAN 2: PRODUK (FOTO UDAH INSTAN DI SINI) -->
+      <div id="products" class="page">
+        <h2 style="text-align: center; color: #4a2c11">
+          Menu Kopi Pilihan Kami
+        </h2>
+        <div class="products-grid">
+          <!-- Produk 1 -->
+          <div class="product-card">
+            <img
+              src="kopisususignature.png"
+              class="product-img"
+              alt="kopisususignature"
+            />
+            <div class="product-info">
+              <div class="product-title">kopisususignature</div>
+              <div class="product-price">Rp 22.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Kopi Susu Nostalgia', 22000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 2 -->
+          <div class="product-card">
+            <img
+              src="nostalgiahitamamericcano.png"
+              class="product-img"
+              alt="nostalgiahitamamericcano"
+            />
+            <div class="product-info">
+              <div class="product-title">nostalgiahitamamericcano</div>
+              <div class="product-price">Rp 15.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Espresso Shot Single', 15000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 3 -->
+          <div class="product-card">
+            <img
+              src="memoricaramel(machchiato).png"
+              class="product-img"
+              alt="memoricaramel(machchiato)"
+            />
+            <div class="product-info">
+              <div class="product-title">memoricaramel</div>
+              <div class="product-price">Rp 18.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Iced Americano Segar', 18000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 4 -->
+          <div class="product-card">
+            <img
+              src="lattemasalalu(cafftelatte).png"
+              class="product-img"
+              alt="lattemasalalu(cafftelatte)"
+            />
+            <div class="product-info">
+              <div class="product-title">lattemasalalu(cafftelatte)</div>
+              <div class="product-price">Rp 25.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Cafe Latte Creamy', 25000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 5 -->
+          <div class="product-card">
+            <img
+              src="kopitubrukaslinusantara.png"
+              class="product-img"
+              alt="kopitubrukaslinusantara"
+            />
+            <div class="product-info">
+              <div class="product-title">kopitubrukaslinusantara</div>
+              <div class="product-price">Rp 25.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Classic Cappuccino', 25000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 6 -->
+          <div class="product-card">
+            <img src="matchalatte.jpeg" class="product-img" alt="matchalatte" />
+            <div class="product-info">
+              <div class="product-title">matchalatte</div>
+              <div class="product-price">Rp 28.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Caramel Macchiato Sweet', 28000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 7 -->
+          <div class="product-card">
+            <img
+              src="coklatklasikenuhkenangan.png"
+              class="product-img"
+              alt="coklatklasikenuhkenangan"
+            />
+            <div class="product-info">
+              <div class="product-title">coklatklasikenuhkenangan</div>
+              <div class="product-price">Rp 27.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Mochaccino Cokelat Kopi', 27000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 8 -->
+          <div class="product-card">
+            <img
+              src="croissantmentegahangat.png"
+              class="product-img"
+              alt="croissantmentegahangat"
+            />
+            <div class="product-info">
+              <div class="product-title">croissantmentegahangat</div>
+              <div class="product-price">Rp 28.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Hazelnut Latte Gula Aren', 28000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 9 -->
+          <div class="product-card">
+            <img
+              src="rotibakarcoklatkeju.png"
+              class="product-img"
+              alt="rotibakarcoklatkeju"
+            />
+            <div class="product-info">
+              <div class="product-title">rotibakarcoklatkeju</div>
+              <div class="product-price">Rp 24.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('Cold Brew Botolan Authentic', 24000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+
+          <!-- Produk 10 -->
+          <div class="product-card">
+            <img
+              src="bijikopinostalgiableans.png"
+              class="product-img"
+              alt="bijikopinostalgiableans"
+            />
+            <div class="product-info">
+              <div class="product-title">bijikopinostalgiableans</div>
+              <div class="product-price">Rp 26.000</div>
+              <button
+                class="btn"
+                style="width: 100%"
+                onclick="addToCart('V60 Manual Brew Pilihan', 26000)"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN 3: KERANJANG -->
+      <div id="cart" class="page">
+        <h2 style="color: #4a2c11; margin-bottom: 20px">
+          Keranjang Belanja Anda
+        </h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px">
+          <div>
+            <div id="cart-items-list">
+              <!-- Item keranjang diisi lewat JS -->
+            </div>
+            <h3 style="margin-top: 20px">
+              Total: <span id="cart-total">Rp 0</span>
+            </h3>
+          </div>
+
+          <!-- Formulir Data Pengiriman -->
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 8px;
+              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            "
+          >
+            <h3 style="margin-bottom: 15px; color: #4a2c11">
+              Data Pengiriman & Pembayaran
+            </h3>
+            <div class="form-group">
+              <label>Nama Penerima</label>
+              <input
+                type="text"
+                id="name"
+                placeholder="Masukkan nama lengkap"
+              />
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap</label>
+              <input
+                type="text"
+                id="address"
+                placeholder="Masukkan alamat pengiriman"
+              />
+            </div>
+            <div class="form-group">
+              <label>Metode Pembayaran</label>
+              <select id="payment">
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="E-Wallet (OVO/Dana)">E-Wallet (OVO/Dana)</option>
+                <option value="COD (Bayar di Tempat)">
+                  COD (Bayar di Tempat)
+                </option>
+              </select>
+            </div>
+            <button
+              class="btn"
+              style="width: 100%; padding: 12px; margin-top: 10px"
+              onclick="checkout()"
+            >
+              Proses Checkout via WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sistem Logika Belanja -->
+    <script>
+      let cart = [];
+
+      function showPage(pageId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById(pageId).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function addToCart(name, price) {
+        cart.push({ name, price });
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        document.getElementById("cart-count").innerText = cart.length;
+
+        let listContainer = document.getElementById("cart-items-list");
+        listContainer.innerHTML = "";
+
+        let total = 0;
+
+        if (cart.length === 0) {
+          listContainer.innerHTML =
+            '<p style="color:#777;">Keranjang belanja masih kosong.</p>';
+        } else {
+          cart.forEach((item, index) => {
+            total += item.price;
+            listContainer.innerHTML += `
+                        <div class="cart-item">
+                            <span>${item.name}</span>
+                            <span style="font-weight:bold;">Rp ${item.price.toLocaleString("id-ID")}</span>
+                        </div>
+                    `;
+          });
+        }
+
+        document.getElementById("cart-total").innerText =
+          "Rp " + total.toLocaleString("id-ID");
+      }
+
+      function checkout() {
+        let name = document.getElementById("name").value;
+        let address = document.getElementById("address").value;
+        let payment = document.getElementById("payment").value;
+
+        if (cart.length === 0) {
+          alert(
+            "Keranjang anda masih kosong, silakan pilih menu terlebih dahulu!",
+          );
+          return;
+        }
+        if (!name || !address) {
+          alert("Mohon isi Nama dan Alamat pengiriman terlebih dahulu!");
+          return;
+        }
+
+        let total = 0;
+        let itemText = "";
+        cart.forEach((item, index) => {
+          total += item.price;
+          itemText += `${index + 1}. ${item.name} - Rp ${item.price.toLocaleString("id-ID")}\n`;
+        });
+
+        // Format Pesan WhatsApp Otomatis
+        let waMessage = `Halo Kopi Nostalgia, saya ingin memesan:\n\n${itemText}\n*Total Bayar: Rp ${total.toLocaleString("id-ID")}*\n\n*Data Pengiriman:*\nNama: ${name}\nAlamat: ${address}\nPembayaran: ${payment}\n\nTerima kasih!`;
+
+        let encodedMessage = encodeURIComponent(waMessage);
+        window.open(
+          `https://wa.me/6281234567890?text=${encodedMessage}`,
+          "_blank",
+        );
+      }
+    </script>
+  </body>
+</html>
